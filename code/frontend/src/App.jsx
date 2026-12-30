@@ -25,7 +25,7 @@ function App() {
 
   const handlePurchase = (producerId, amount) => {
     setProducers(prev => prev.map(p => 
-      p.id === producerId ? { ...p, available: Math.max(0, p.available - amount) } : p
+      p.id === producerId && Number.isFinite(amount) && amount > 0 && p.available >= amount ? { ...p, available: p.available - amount } : p
     ))
   }
 
@@ -34,6 +34,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-amber-900/20 to-slate-900 p-8">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Sample energy purchasing only; no meter, electricity trade or payment. <button type="button" onClick={() => setIsTrading(v => !v)} aria-pressed={!isTrading}>{isTrading ? 'Pause simulation' : 'Resume simulation'}</button></div>
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -94,7 +95,7 @@ function App() {
                     <Activity className="w-4 h-4 text-yellow-400" />
                     <span className="text-sm">Trading</span>
                   </div>
-                  <span className={isTrading ? 'text-green-400' : 'text-gray-400'} text-sm>
+                  <span className={(isTrading ? 'text-green-400' : 'text-gray-400') + ' text-sm'}>
                     {isTrading ? 'Active' : 'Paused'}
                   </span>
                 </div>

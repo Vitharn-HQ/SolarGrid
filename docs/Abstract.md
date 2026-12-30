@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Sample energy purchasing only; no meter, electricity trade or payment. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # SolarGrid - Residential Solar Energy Sharing Marketplace
 
 ## Overview
